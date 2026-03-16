@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Airbnb → Google Maps",
+  "version": "1.0.0",
+  "description": "Adds a button over Airbnb listing maps to open the location in Google Maps.",
+  "permissions": [],
+  "content_scripts": [
+    {
+      "matches": ["*://www.airbnb.com/rooms/*", "*://www.airbnb.co.uk/rooms/*", "*://airbnb.com/rooms/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

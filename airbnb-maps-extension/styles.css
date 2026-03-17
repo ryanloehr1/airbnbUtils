@@ -1,73 +1,63 @@
-/* Airbnb → Google Maps extension button */
-
+/* --- Google Maps Button (Listing Page) --- */
 #airbnb-gmaps-btn {
   position: absolute;
   top: 12px;
   right: 12px;
   z-index: 9999;
-
   display: flex;
   align-items: center;
-  gap: 7px;
-
-  padding: 9px 14px 9px 11px;
+  gap: 8px;
+  padding: 10px 16px;
+  background: white;
   border: none;
   border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
   cursor: pointer;
-
-  background: #fff;
-  color: #1a1a1a;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 13px;
   font-weight: 600;
-  line-height: 1;
-  white-space: nowrap;
-
-  box-shadow:
-    0 2px 6px rgba(0, 0, 0, 0.18),
-    0 0 0 1px rgba(0, 0, 0, 0.07);
-
-  transition:
-    background 0.15s ease,
-    box-shadow 0.15s ease,
-    transform 0.1s ease;
-
-  user-select: none;
+  font-family: inherit;
+  transition: transform 0.1s ease;
 }
 
-#airbnb-gmaps-btn svg {
-  color: #4285F4; /* Google Maps blue */
-  flex-shrink: 0;
-  transition: color 0.15s ease;
+#airbnb-gmaps-btn:hover { transform: translateY(-1px); background: #f7f7f7; }
+#airbnb-gmaps-btn svg { color: #4285F4; }
+
+/* --- Better Airbnb Toolbar (Search Page) --- */
+#bnb-panel {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 24px;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
 }
 
-#airbnb-gmaps-btn:hover {
-  background: #f8f8f8;
-  box-shadow:
-    0 4px 12px rgba(0, 0, 0, 0.22),
-    0 0 0 1px rgba(0, 0, 0, 0.09);
-  transform: translateY(-1px);
+.bnb-logo { font-weight: 800; color: #FF385C; margin-right: 10px; }
+.bnb-group { display: flex; align-items: center; gap: 8px; }
+.bnb-lbl { font-size: 13px; font-weight: 600; }
+.bnb-sel {
+  padding: 5px 10px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 13px;
+  background: white;
 }
 
-#airbnb-gmaps-btn:hover svg {
-  color: #1a73e8;
+.bnb-count { font-size: 12px; color: #717171; margin-left: auto; }
+
+/* --- Grid Fix for Sorting --- */
+/* We force the grid to use Flexbox so the 'order' property works */
+[data-testid="results-grid"], 
+.gs9866u /* fallback class for the grid container */ {
+  display: flex !important;
+  flex-wrap: wrap !important;
 }
 
-#airbnb-gmaps-btn:active {
-  background: #efefef;
-  transform: translateY(0);
-  box-shadow:
-    0 1px 4px rgba(0, 0, 0, 0.15),
-    0 0 0 1px rgba(0, 0, 0, 0.08);
-}
-
-/* On small maps, hide the label and show just the icon */
-@media (max-width: 480px) {
-  #airbnb-gmaps-btn span {
-    display: none;
-  }
-  #airbnb-gmaps-btn {
-    padding: 9px;
-    border-radius: 50%;
-  }
+/* Ensure children are block-level for the flex container */
+[data-testid="results-grid"] > div {
+  display: block !important;
 }

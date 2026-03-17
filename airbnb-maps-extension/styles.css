@@ -1,4 +1,67 @@
-/* --- Google Maps Button (Listing Page) --- */
+/* ─── Better Airbnb ───────────────────────────────────────────────────────── */
+
+/* ── Control panel ────────────────────────────────────────────────────────── */
+
+#bnb-panel {
+  position: sticky;
+  top: 0;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 10px 20px;
+  background: #fff;
+  border-bottom: 1.5px solid #ebebeb;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.bnb-brand {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #FF385C;
+  white-space: nowrap;
+}
+
+.bnb-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bnb-lbl {
+  font-size: 13px;
+  font-weight: 500;
+  color: #333;
+  white-space: nowrap;
+}
+
+.bnb-sel {
+  font-size: 13px;
+  padding: 5px 10px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  background: #fafafa;
+  color: #222;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.bnb-sel:hover, .bnb-sel:focus {
+  border-color: #FF385C;
+}
+
+.bnb-status {
+  font-size: 12px;
+  color: #888;
+  margin-left: 4px;
+}
+
+/* ── Google Maps button (listing page) ────────────────────────────────────── */
+
 #airbnb-gmaps-btn {
   position: absolute;
   top: 12px;
@@ -6,58 +69,66 @@
   z-index: 9999;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  background: white;
+  gap: 7px;
+  padding: 9px 14px 9px 11px;
   border: none;
   border-radius: 8px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
   cursor: pointer;
+  background: #fff;
+  color: #1a1a1a;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.07);
+  transition: background 0.15s, box-shadow 0.15s, transform 0.1s;
+  user-select: none;
+}
+
+#airbnb-gmaps-btn svg {
+  color: #4285F4;
+  flex-shrink: 0;
+  transition: color 0.15s;
+}
+
+#airbnb-gmaps-btn:hover {
+  background: #f8f8f8;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.22), 0 0 0 1px rgba(0,0,0,0.09);
+  transform: translateY(-1px);
+}
+#airbnb-gmaps-btn:hover svg { color: #1a73e8; }
+#airbnb-gmaps-btn:active {
+  background: #efefef;
+  transform: translateY(0);
+}
+
+/* Load more button */
+.bnb-load-btn {
+  padding: 6px 13px;
+  font-size: 13px;
   font-weight: 600;
   font-family: inherit;
-  transition: transform 0.1s ease;
+  color: #FF385C;
+  background: #fff0f1;
+  border: 1.5px solid #FF385C;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  white-space: nowrap;
+}
+.bnb-load-btn:hover:not(:disabled) {
+  background: #ffe0e3;
+  transform: translateY(-1px);
+}
+.bnb-load-btn:disabled {
+  cursor: default;
+  opacity: 0.8;
 }
 
-#airbnb-gmaps-btn:hover { transform: translateY(-1px); background: #f7f7f7; }
-#airbnb-gmaps-btn svg { color: #4285F4; }
-
-/* --- Better Airbnb Toolbar (Search Page) --- */
-#bnb-panel {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  padding: 12px 24px;
-  background: #fff;
-  border-bottom: 1px solid #ddd;
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  width: 100%;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-}
-
-.bnb-logo { font-weight: 800; color: #FF385C; margin-right: 10px; }
-.bnb-group { display: flex; align-items: center; gap: 8px; }
-.bnb-lbl { font-size: 13px; font-weight: 600; }
-.bnb-sel {
-  padding: 5px 10px;
-  border: 1px solid #ccc;
-  border-radius: 10px;
-  font-size: 13px;
-  background: white;
-}
-
-.bnb-count { font-size: 12px; color: #717171; margin-left: auto; }
-
-/* --- Grid Fix for Sorting --- */
-/* We force the grid to use Flexbox so the 'order' property works */
-[data-testid="results-grid"], 
-.gs9866u /* fallback class for the grid container */ {
-  display: flex !important;
-  flex-wrap: wrap !important;
-}
-
-/* Ensure children are block-level for the flex container */
-[data-testid="results-grid"] > div {
-  display: block !important;
+/* Status text */
+.bnb-status {
+  font-size: 12px;
+  color: #FF385C;
+  white-space: nowrap;
 }
